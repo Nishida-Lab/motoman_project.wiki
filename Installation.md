@@ -1,7 +1,9 @@
-0. `catkin_ws`を作成してください。尚、ROSのディストリビューションはIndigoです。
+0. `catkin_ws`を作成してください。 
+   尚、ROSのディストリビューションはIndigoです。
    やり方は、[ROSの公式サイト](http://wiki.ros.org/indigo/Installation)をご覧ください。
 
-1. `clone`してください。尚、'<catkin_ws>'はご自身で設定したcatkin_workspaceのパスに読み替えてください。
+1. `clone`してください。
+   尚、'<catkin_ws>'はご自身で設定したcatkin_workspaceのパスに読み替えてください。
    ```bash
    cd <catkin_ws>/src
    git clone https://github.com/RyodoTanaka/motoman.git
