@@ -4,7 +4,7 @@
 ## はじめに
 このコマンドを使用する際には、以下のコマンドで、bashスクリプトを有効にしてください。
 ```bash
-<motoman_project>/scripts/rosaddress.bash
+source <motoman_project>/scripts/rosaddress.bash
 ```
 もし、毎回sourceコマンドを打つのが面倒な場合は、`~/.bashrc`に追加してください。
 
