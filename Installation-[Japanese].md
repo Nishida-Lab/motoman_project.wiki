@@ -6,6 +6,7 @@
    尚、`<catkin_ws>`はご自身で設定したcatkin_workspaceのパスに読み替えてください。  
    ```bash
    cd <catkin_ws>/src
+   git clone https://github.com/Nishida-Lab/motoman_project.git
    git clone https://github.com/RyodoTanaka/motoman.git
    ```
 
