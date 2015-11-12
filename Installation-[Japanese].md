@@ -15,13 +15,20 @@
    wstool init src src/motoman_project/.rosinstall
    ```
 
-3. `rosdep`してください。  
+3. 以下のパッケージを`apt-get`してください。
+   ```bash
+   sudo apt-get install ros-indigo-industrial-msgs 
+   sudo apt-get install ros-indigo-industrial-robot-simulator
+   sudo apt-get install ros-indigo-industrial-robot-client
+   ```
+
+4. `rosdep`してください。  
    ```bash
    cd <catkin_ws>
    rosdep install -i --from-paths src
    ```
 
-4. `catkin_make`してください。  
+5. `catkin_make`してください。  
    ```bash
    cd <catkin_ws>
    catkin_make
