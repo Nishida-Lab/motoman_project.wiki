@@ -14,14 +14,20 @@
    cd <catkin_ws>
    wstool init src src/motoman_project/.rosinstall
    ```
+3. Get following packages using `apt-get`
+   ```bash
+   sudo apt-get install ros-indigo-industrial-msgs
+   sudo apt-get install ros-indigo-industrial-robot-simulator
+   sudo apt-get install ros-indigo-industrial-robot-client
+   ```
 
-3. Do `rosdep`  
+4. Do `rosdep`  
    ```bash
    cd <catkin_ws>
    rosdep install -i --from-paths src
    ```
 
-4. Do `catkin_make`  
+5. Do `catkin_make`  
    ```bash
    cd <catkin_ws>
    catkin_make
