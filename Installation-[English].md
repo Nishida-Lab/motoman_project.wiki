@@ -3,7 +3,7 @@
    If you do not know how to make catkin workspace, go to [ROS wiki](http://wiki.ros.org/indigo/Installation)
 
 1. Do `clone`  
-   Change '<catkin_ws>' to your own catkin workspace path.
+   Change `<catkin_ws>` to your own catkin workspace path.
    ```bash
    cd <catkin_ws>/src
    git clone https://github.com/RyodoTanaka/motoman.git
