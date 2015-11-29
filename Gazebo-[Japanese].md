@@ -2,10 +2,10 @@
 GazeboでSIA5を起動する際の手順について説明しておきます。
 
 0. パス通しをしてください
-```bash
-cd <catkin_ws>
-source devel/setup.bash
-```
+   ```bash
+   cd <catkin_ws>
+   source devel/setup.bash
+   ```
 
 1. 以下のlaunchファイルを実行してください
    ```bash
