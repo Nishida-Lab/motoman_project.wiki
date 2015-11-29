@@ -12,7 +12,11 @@ source devel/setup.bash
 roslaunch motoman_gazebo sia5_empty_world.launch
 ```
 
-以上です。
+2. うまく起動すると、以下のようになるはずです。  
+![sia5_gazebo](https://github.com/Nishida-Lab/motoman_project/blob/master/.image/sia5_gazebo.png)
+
+3. `sia5/joint_<s~t>_position_controller/command/data`というトピックに、各関節の希望角度をラジアンでPublishすると関節が動きます。rqtのTopicPublisher等を使うと楽です。尚、`<s~t>`の部分は、動かしたい`joint`の名前を入れてください。
+
 
 ## 何をやっているのか？
 上記のコマンドでは、以下の事項が行われています。
