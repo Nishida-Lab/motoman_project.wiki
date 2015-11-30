@@ -19,6 +19,7 @@
    sudo apt-get install ros-indigo-industrial-msgs
    sudo apt-get install ros-indigo-industrial-robot-simulator
    sudo apt-get install ros-indigo-industrial-robot-client
+   sudo apt-get install ros-indigo-ros-controllers
    ```
 
 4. Do `rosdep`  
