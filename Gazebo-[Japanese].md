@@ -15,8 +15,8 @@ GazeboでSIA5を起動する際の手順について説明しておきます。
 2. うまく起動すると、以下のようになるはずです。  
    ![sia5_gazebo](https://github.com/Nishida-Lab/motoman_project/blob/master/.image/sia5_gazebo.png)
 
-3. `sia5/joint_<s~t>_position_controller/command/data`というトピックに、各関節の希望角度をラジアンでPublishすると関節が動きます。rqtのTopicPublisher等を使うと楽です。尚、`<s~t>`の部分は、動かしたい`joint`の名前を入れてください。
-
+3. `sia5/joint_<s~t>_position_controller/command/data`というトピックに、各関節の希望角度をラジアンでPublishすると関節が動きます。rqtのTopicPublisher等を使うと楽です。尚、`<s~t>`の部分は、動かしたい`joint`の名前を入れてください。以下の画像をクリックすると、実際に動かしているYoutubeのリンクにジャンプできます。動画の説明にも書いていますが、各`joint`にsin波を入力しているだけです。因みに入力した値は、rqtのTopicPublisherでPublisherを100[Hz]に設定し、`1.57*sin(i/100)`としました。  
+[![SIA5_gazebo](http://img.youtube.com/vi/FJFXUtZzpJA/0.jpg)](http://www.youtube.com/watch?v=FJFXUtZzpJA)
 
 ## 何をやっているのか？
 上記のコマンドでは、以下の事項が行われています。
