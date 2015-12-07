@@ -7,7 +7,6 @@
    ```bash
    cd <catkin_ws>/src
    git clone https://github.com/Nishida-Lab/motoman_project.git
-   git clone https://github.com/RyodoTanaka/motoman.git
    ```
 
 2. `wstool`してください。  

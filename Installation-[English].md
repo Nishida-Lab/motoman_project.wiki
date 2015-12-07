@@ -6,7 +6,7 @@
    Change `<catkin_ws>` to your own catkin workspace path.
    ```bash
    cd <catkin_ws>/src
-   git clone https://github.com/RyodoTanaka/motoman.git
+   git clone https://github.com/Nishida-Lab/motoman_project.git
    ```
 
 2. Do `wstool`  
