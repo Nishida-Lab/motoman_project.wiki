@@ -1,10 +1,51 @@
-# 前提条件
-そもそもurdfに何種類化ある。
-- sia5 だけ
-- sia5 + 台
-- sia5 + 台 + ジャミグリ
-- sia5 + 台 + ジャミグリ + kinectv2
-西田件では、一番最後の全部のせurdfをlaunchすることにしている。
+# Moveit!を使って実機やgazeboでモーションプランニングするためのまとめ
+## 前提条件
+urdfに何種類かある．
+
+* sia5 だけ
+* sia5 + 台
+* sia5 + 台 + ジャミンググリッパ
+* sia5 + 台 + ジャミンググリッパ + kinectv2
+
+西田研究室では、一番最後の全部のせurdfをlaunchすることにしている．
+
+現状ではモーションプランニングを行うためのモデルの切り替えが容易ではない．
+変更すべき記述は，
+
+* `motoman_project/motoman_sia5_moveit_config/launch/sia5_moveit_sensor_manager.launch.xml`  
+Kinectに関する記述があるので使わない場合は内容をコメントアウト
+
+* `motoman_project/motoman_sia5_moveit_config/launch/move_group.launch`  
+これの50行目
+
+```xml
+    <!-- MoveGroup capabilities to load -->
+    <param name="capabilities" value="move_group/MoveGroupCartesianPathService
+                  move_group/MoveGroupExecuteService
+                  move_group/MoveGroupKinematicsService
+                  move_group/MoveGroupMoveAction
+                  move_group/MoveGroupPickPlaceAction
+                  move_group/MoveGroupPlanService
+                  move_group/MoveGroupQueryPlannersService
+                  move_group/MoveGroupStateValidationService
+                  <!-- move_group/MoveGroupGetPlanningSceneService Kinectを使わない場合ここがいらない -->
+                  move_group/ClearOctomapService
+                  " />
+```
+
+* `motoman_project/motoman_sia5_moveit_config/launch/planning_context.launch`  
+これの9行目
+
+```xml
+  <!-- Load universal robot description format (URDF) -->
+  <param if="$(arg load_robot_description)" name="$(arg robot_description)" textfile="$(find motoman_description)/robots/sia5/urdf/sia5_nishida_lab.urdf"/>
+```
+
+* `motoman_project/motoman_sia5_moveit_config/config/sia5.srdf`  
+これに関してはMoveIt! Setup Assistantで目的のモデルで作成しなおしたほうが簡単な気がする．  
+**ただし保存は上書きしないこと．**
+**モデルの変更についてはもっと簡単に変えられるように改善を行います．**
+
 # Gazeboモデルのlaunch
 ### 大まかな仕組み
 Gazeboモデルでは、いくつかの重要なnodeをlaunchしている。
