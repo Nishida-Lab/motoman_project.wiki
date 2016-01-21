@@ -107,8 +107,3 @@ roslaunch motoman_sia5_moveit_config demo.launch
 ## Youtube
 
 [![img](.image/moveit/youtube.png)](https://youtu.be/9YFVO9MdYrU)
-
-## 今後の展望
-* このモーションプランニング結果をどう実機やGazeboに持っていくのか勉強します．
-* なにか障害物をおいて，その拘束がある状態でどうやってプランニングするのか
-* 今後の展望に乞うご期待
