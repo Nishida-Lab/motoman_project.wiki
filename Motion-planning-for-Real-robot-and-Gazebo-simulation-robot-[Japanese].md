@@ -110,5 +110,5 @@ rosrun motoman_control move_to_joint.py init
 各関節角度を指定する場合は
 
 ```bash
-rosrun motoman_control move_to_joint.py [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]
+rosrun motoman_control move_to_joint.py [0.1 0.2 0.3 0.4 0.5 0.6 0.7]
 ```
