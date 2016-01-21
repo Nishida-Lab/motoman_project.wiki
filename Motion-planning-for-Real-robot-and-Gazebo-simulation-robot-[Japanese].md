@@ -1,15 +1,17 @@
 # Moveit!を使って実機やgazeboでモーションプランニングするためのまとめ
 ## 前提条件
-urdfに何種類かある．
+プランニングで使用するためのurdfが何種類かあります．
 
 * sia5 だけ
 * sia5 + 台
 * sia5 + 台 + ジャミンググリッパ
 * sia5 + 台 + ジャミンググリッパ + kinectv2
 
-西田研究室では、一番最後の全部のせurdfをlaunchすることにしている．
+西田研究室では、一番最後の全部のせurdfをlaunchすることにしています．
 
-現状ではモーションプランニングを行うためのモデルの切り替えが容易ではない．
+![img](.image/moveit_and_gazebo/full_model.png)
+
+現状ではモーションプランニングを行うためのモデルの切り替えが容易ではありません．
 変更すべき記述は，
 
 * `motoman_project/motoman_sia5_moveit_config/launch/sia5_moveit_sensor_manager.launch.xml`  
@@ -42,43 +44,71 @@ Kinectに関する記述があるので使わない場合は内容をコメン�
 ```
 
 * `motoman_project/motoman_sia5_moveit_config/config/sia5.srdf`  
-これに関してはMoveIt! Setup Assistantで目的のモデルで作成しなおしたほうが簡単な気がする．  
+これに関してはMoveIt! Setup Assistantで目的のモデルで作成しなおしたほうが簡単な気がします．  
 **ただし保存は上書きしないこと．**
 **モデルの変更についてはもっと簡単に変えられるように改善を行います．**
 
-# Gazeboモデルのlaunch
+## 実機を動かす
+### 大まかな仕組み
+[Issue #46](https://github.com/Nishida-Lab/motoman_project/issues/46)にて詳しい議論があります．
+
+### launch
+1 motomanを動かしているコントロールPCと通信を開始するためのlaunch
+
+```bash
+roslaunch motoman_control sia5_nishida_lab_streaming.launch
+```
+
+2 `FollowJointTrajectory`のactionメッセージを`JointTrajectory`のtopicメッセージにrepublishしてくれるlaunch
+
+```bash
+roslaunch motoman_control sia5_real_control.launch
+```
+
+3 Moveitの立ち上げ
+
+```bash
+roslaunch motoman_sia5_moveit_config moveit_planning_execution.launch
+```
+
+以上で実機を使ったプランニングで遊べるようになります．
+
+[![img](.image/moveit_and_gazebo/moveit_youtube.png)](https://youtu.be/WvK1FSl2GSg)
+
+## Gazebo上でロボットを動かす
 ### 大まかな仕組み
 Gazeboモデルでは、いくつかの重要なnodeをlaunchしている。
-1. gzserver + gzclient
-   所謂Gazebo
-2. ros_controller
-   motomanでは、`JointPositionController` と `JointTrajectoryController` を用意しているが、  
-   実機を動かすときに`JointTrajectory`メッセージを使っているので、Gazeboモデルでも後者のコントローラを使用している。
-### 具体的なlaunch手段
-1. Gazeboの立ち上げ
-   ```bash
-   roslaunch motoman_gazebo motoman_nishida_lab.launch
-   ```
-2. MoveItの立ち上げ
-   ```bash
-   roslaunch motoman_sia5_moveit_config moveit_planning_execution.launch
-   ```
-   
+
+1． gzserver + gzclient
+所謂Gazebo
+
+2． ros_controller
+motomanでは、`JointPositionController`と`JointTrajectoryController`を用意しているが、実機を動かすときに`JointTrajectory`メッセージを使っているので、Gazeboモデルでも後者のコントローラを使用している。
+
+### launch
+1． Gazeboの立ち上げ
+
+```bash
+roslaunch motoman_gazebo motoman_nishida_lab.launch
+```
+
+2． MoveItの立ち上げ
+
+```bash
+roslaunch motoman_sia5_moveit_config moveit_planning_execution.launch
+```
+
 以上でプランニングで遊べるようになります。
-# 実機モデルのlaunch
-### 大まかな仕組み
-[Issue](https://github.com/Nishida-Lab/motoman_project/issues/46)にて森てぅーさんと話してるのでそこ見てください。
-### 具体的なlaunch手段
-1. motomanを動かしているコントロールPCと通信を開始するためのlaunch
-   ```bash
-   roslaunch motoman_control sia5_nishida_lab_streaming.launch
-   ```
-2. `FollowJointTrajectory`のactionメッセージを`JointTrajectory`のtopicメッセージにrepublishしてくれるlaunch
-   ```bash
-   roslaunch motoman_control sia5_real_control.launch
-   ```
-3. Moveitの立ち上げ
-   ```bash
-   roslaunch motoman_sia5_moveit_config moveit_planning_execution.launch
-   ```
-以上で実機を使ったプランニングで遊べるようになります。
+
+## その他コマンド
+### ロボットを初期位置に戻す
+
+```bash
+rosrun motoman_control move_to_joint.py init
+```
+
+各関節角度を指定する場合は
+
+```bash
+rosrun motoman_control move_to_joint.py [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7]
+```
