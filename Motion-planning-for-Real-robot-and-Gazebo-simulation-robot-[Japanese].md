@@ -53,19 +53,19 @@ Kinectに関する記述があるので使わない場合は内容をコメン�
 [Issue #46](https://github.com/Nishida-Lab/motoman_project/issues/46)にて詳しい議論があります．
 
 ### launch
-1 motomanを動かしているコントロールPCと通信を開始するためのlaunch
+1．motomanを動かしているコントロールPCと通信を開始するためのlaunch
 
 ```bash
 roslaunch motoman_control sia5_nishida_lab_streaming.launch
 ```
 
-2 `FollowJointTrajectory`のactionメッセージを`JointTrajectory`のtopicメッセージにrepublishしてくれるlaunch
+2．`FollowJointTrajectory`のactionメッセージを`JointTrajectory`のtopicメッセージにrepublishしてくれるlaunch
 
 ```bash
 roslaunch motoman_control sia5_real_control.launch
 ```
 
-3 Moveitの立ち上げ
+3．Moveitの立ち上げ
 
 ```bash
 roslaunch motoman_sia5_moveit_config moveit_planning_execution.launch
@@ -74,6 +74,20 @@ roslaunch motoman_sia5_moveit_config moveit_planning_execution.launch
 以上で実機を使ったプランニングで遊べるようになります．
 
 [![img](.image/moveit_and_gazebo/moveit_youtube.png)](https://youtu.be/WvK1FSl2GSg)
+
+
+### その他コマンド
+#### ロボットを初期位置に戻す
+
+```bash
+rosrun motoman_control move_to_joint.py init
+```
+
+各関節角度を指定する場合は
+
+```bash
+rosrun motoman_control move_to_joint.py [0.1,0.2,0.3,0.4,0.5,0.6,0.7]
+```
 
 ## Gazebo上でロボットを動かす
 ### 大まかな仕組み
@@ -99,16 +113,3 @@ roslaunch motoman_sia5_moveit_config moveit_planning_execution.launch
 ```
 
 以上でプランニングで遊べるようになります。
-
-## その他コマンド
-### ロボットを初期位置に戻す
-
-```bash
-rosrun motoman_control move_to_joint.py init
-```
-
-各関節角度を指定する場合は
-
-```bash
-rosrun motoman_control move_to_joint.py [0.1 0.2 0.3 0.4 0.5 0.6 0.7]
-```
