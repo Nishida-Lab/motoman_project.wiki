@@ -48,6 +48,28 @@ Kinectに関する記述があるので使わない場合は内容をコメン�
 **ただし保存は上書きしないこと．**
 **モデルの変更についてはもっと簡単に変えられるように改善を行います．**
 
+#### 追記 2016.2.9
+モデルはlaunchファイルを分けることによって，変えられるようになりました．
+Moveitの`moveit_planning_execution`についてモデル別に作成されています．
+
+```bash
+roslaunch motoman_moveit sia5_
+sia5_moveit_planning_execution.launch
+sia5_nishida_lab_moveit_planning_execution.launch
+sia5_with_jamming_moveit_planning_execution.launch
+sia5_with_table_moveit_planning_execution.launch
+```
+
+これだけあります．motoman本体だけの基本的なモデルでモーションプランニングを行いたい場合は
+
+```bash
+roslaunch motoman_moveit sia5_moveit_planning_execution.launch
+```
+
+です．
+
+#### 追記 おわり
+
 ## 実機を動かす
 ### 大まかな仕組み
 [Issue #46](https://github.com/Nishida-Lab/motoman_project/issues/46)にて詳しい議論があります．
@@ -68,9 +90,10 @@ roslaunch motoman_control sia5_real_control.launch
 3．Moveitの立ち上げ
 
 ```bash
-roslaunch motoman_sia5_moveit_config moveit_planning_execution.launch
+roslaunch motoman_moveit sia5_nishida_lab_moveit_planning_execution.launch
 ```
 
+**使うモデルは，そのときに装着している装備によって変えること．**  
 以上で実機を使ったプランニングで遊べるようになります．
 
 [![img](.image/moveit_and_gazebo/moveit_youtube.png)](https://youtu.be/WvK1FSl2GSg)
@@ -103,13 +126,21 @@ motomanでは、`JointPositionController`と`JointTrajectoryController`を用意
 1． Gazeboの立ち上げ
 
 ```bash
-roslaunch motoman_gazebo motoman_nishida_lab.launch
+roslaunch motoman_gazebo sia5_sia5_empty_world.launch
+```
+
+他のモデルは...
+
+```bash
+roslaunch motoman_gazebo sia5_
+sia5_empty_world.launch   sia5_with_jamming.launch  
+sia5_nishida_lab.launch   sia5_with_table.launch  
 ```
 
 2． MoveItの立ち上げ
 
 ```bash
-roslaunch motoman_sia5_moveit_config moveit_planning_execution.launch
+roslaunch motoman_moveit sia5_moveit_planning_execution.launch
 ```
 
-以上でプランニングで遊べるようになります。
+実機と同様，MoveitのプラグインもlaunchするファイルをGazeboで出現させるモデルによって変えてください．
