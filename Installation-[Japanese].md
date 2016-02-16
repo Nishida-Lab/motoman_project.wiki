@@ -12,7 +12,7 @@
 2. `wstool`してください。  
    ```bash
    cd <catkin_ws>
-   wstool init src src/motoman_project/.rosinstall
+   wstool init src src/motoman_project/dependencies.rosinstall
    ```
 
 3. 以下のパッケージを`apt-get`してください。
