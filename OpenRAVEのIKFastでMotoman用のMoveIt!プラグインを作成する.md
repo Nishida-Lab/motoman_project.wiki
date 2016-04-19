@@ -87,6 +87,7 @@ $ catkin_make
 ## ファイル名・ロボット名変更
 - `moveit_ikfast`によって命名規約が厳密に決まっているため
 - こうしないと`moveit_ikfast`が動かないので，やむえず変えました．
+- ですので，マージする場合は互換性の確認をお願いします．従来との変更はここだけで，他はファイル追加です．
 
 ```bash
 $ cd motoman_sia5_moveit_config/config
@@ -102,7 +103,7 @@ $ mv sia5.srdf motoman_sia5.srdf
 ```
 
 - 注意
- - ここでrobot名を変えているので，マージする場合は慎重にお願いします．
+ - ここでrobot名を変えているので，
 
 
 ## `moveit_ikfast`によるパッケージ用ラッパーの作成
@@ -124,7 +125,6 @@ $ catkin_make
 
 ## IKFastプラグインの適用
 - `motoman_sia5_moveit_config/config/kinematics_ikfast.yaml` を確認する．
-- もし，これが他のlaunchに悪い影響を与えてしまうなら，KDLに戻して下さい．
 
 ```yaml
 arm:
