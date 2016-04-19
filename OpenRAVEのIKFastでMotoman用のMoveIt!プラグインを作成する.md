@@ -86,6 +86,7 @@ $ catkin_make
 
 ## ファイル名・ロボット名変更
 - `moveit_ikfast`によって命名規約が厳密に決まっているため
+- こうしないと`moveit_ikfast`が動かないので，やむえず変えました．
 
 ```bash
 $ cd motoman_sia5_moveit_config/config
@@ -99,6 +100,10 @@ $ mv sia5.srdf motoman_sia5.srdf
 ↓
 <robot name="motoman_sia5" xmlns:xacro="http://ros.org/wiki/xacro">
 ```
+
+- 注意
+ - ここでrobot名を変えているので，マージする場合は慎重にお願いします．
+
 
 ## `moveit_ikfast`によるパッケージ用ラッパーの作成
 
