@@ -1,5 +1,5 @@
-# OpenRAVE のインストール
-Mastering ROS for Robotics Programming 第11章 Understanding MoveIt! IKFast plugin の通りにインストールする．
+# `OpenRAVE`と`moveit_ikfast`のインストール
+Mastering ROS for Robotics Programming 第11章 Understanding MoveIt! IKFast plugin 以降に記載された通りにインストールする．
 
 # COLLADAファイルの作成
 ## xacro → URDF
@@ -47,14 +47,14 @@ tool0     9     link_t
 # `IKFast`による逆運動学Solverの生成
 
 ```bash
-$ python `openrave-config --python-dir`/openravepy/_openravepy_/ikfast.py --robot=motoman_sia5.dae --iktype=transform6d --baselink=1 --eelink=9 --freeindex=6 --savefile=output_ikfast92.cpp
+$ python `openrave-config --python-dir`/openravepy/_openravepy_/ikfast.py --robot=motoman_sia5.dae --iktype=transform6d --baselink=1 --eelink=9 --freeindex=6 --savefile=output_ikfast91.cpp
 ```
 
 - IKFastは6軸までの逆運動学しか解けないけど，sia5は7軸．
 - そこで，freeindexを一つ指定することで解けるようにする．6(u軸)をfreeにしたら解けた．e, r, bで試したらダメだった．（よく理解していない）
 
-- output_ikfast92.cpp を下記のように修正しておく．こうしないと，後の`moveit_ikfast`の際に，ver. No. のパーサが例外を投げて先に進めなくなる．
-- 61にする理由は，そうしないと変換を実行してくれないので．
+- output_ikfast91.cpp を下記のように修正しておく．こうしないと，後の`moveit_ikfast`の際に，ver. No. のパーサが例外を投げて先に進めなくなる．
+- 61にする理由は，そうしないと`moveit_ikfast`が変換を実行してくれないので．
 
 ```cpp
 // l.15
