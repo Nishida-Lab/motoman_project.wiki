@@ -91,7 +91,7 @@ $ catkin_make
 
 ```bash
 $ cd motoman_sia5_moveit_config/config
-$ mv sia5.srdf motoman_sia5.srdf
+$ cp sia5.srdf motoman_sia5.srdf
 ```
 
 - `motoman_description/robots/sia5/sia5.urdf.xacro`
