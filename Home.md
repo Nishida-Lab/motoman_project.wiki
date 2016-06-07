@@ -6,6 +6,7 @@ This repository is for ROS motoman(especially sia5) project !
 ## 目次
 * [インストール](https://github.com/Nishida-Lab/motoman_project/wiki/Installation-%5BJapanese%5D)
 * [Installation](https://github.com/Nishida-Lab/motoman_project/wiki/Installation-%5BEnglish%5D)
+* [コマンドチートシート](https://github.com/Nishida-Lab/motoman_project/wiki/Operate-all-system-[Japanese])
 * [MoveIt Setup Assistantについて](https://github.com/Nishida-Lab/motoman_project/wiki/MoveIt!-%5BJapanese%5D)
 * [Gazebo上でSIA5を動かす](https://github.com/Nishida-Lab/motoman_project/wiki/Gazebo-%5BJapanese%5D)
 * [MoveIt!を使ったモーションプランニングを実機とシミュレーション(Gazebo)で確認する](https://github.com/Nishida-Lab/motoman_project/wiki/Motion-planning-for-Real-robot-and-Gazebo-simulation-robot-%5BJapanese%5D)
