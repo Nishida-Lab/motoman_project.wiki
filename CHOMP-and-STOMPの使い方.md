@@ -1,4 +1,3 @@
-# CHOMPとSTOMPの使い方
 ## 準備
 この文章は，Ubuntu 14.04，ROS Indigo向けです．
 CHOMPを使う場合，moveitを自分でビルドする必要があります（まだapt経由でインストールされるmoveitでは上手に動作しない）．
