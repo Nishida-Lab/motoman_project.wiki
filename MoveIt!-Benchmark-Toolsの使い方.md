@@ -55,7 +55,7 @@ Stored StatesでSave StartとSave Goalのボタンを使って，初期姿勢と
 
 ![img](.image/benchmark/7.png)
 
-Stored Scenesのタブに戻ってSave Queryを押す．このときの名前は「Motion-Plan-Request」にしました．
+Stored Scenesのタブに戻ってSave Queryを押す．このときの名前は「Motion_Plan_Request」にしました．
 
 ![img](.image/benchmark/8.png)
 
@@ -70,10 +70,10 @@ WarehouseのConnect→Stored ScenesのLoad Scene→Load Queryを押していつ�
 ```bash
 [scene]
 name=nishidalab-test-space
-query=Motion_Plan_Request
+query=Motion-Plan-Request
 runs=2
 timeout = 10
-output = ~/nishidalab-test-space-result
+output = /home/ry0/result.log
 
 [plugin]
 name=ompl_interface/OMPLPlanner
@@ -150,7 +150,7 @@ def plot_attribute(cur, planners, attribute, typename):
 の表示が出たら`Ctrl+C`で閉じる．
 
 ```bash
-rosrun moveit_ros_benchmarks moveit_benchmark_statistics.py ~/nishidalab-test-space-result.log
+rosrun moveit_ros_benchmarks moveit_benchmark_statistics.py ~/result.1.log
 rosrun moveit_ros_benchmarks moveit_benchmark_statistics.py -p ~/result.pdf
 ```
 
@@ -160,3 +160,8 @@ rosrun moveit_ros_benchmarks moveit_benchmark_statistics.py -p ~/result.pdf
 
 PDFを見る．自分が手を加えたプランナーは....とか見れる．  
 おわり．
+
+## 参考サイト
+> http://docs.ros.org/indigo/api/moveit_tutorials/html/doc/benchmarking_tutorial.html  
+> http://picknik.io/moveit_wiki/index.php?title=Environment_Representation/Rviz#Saving.2FImporting_From_a_Database
+> https://github.com/ros-planning/moveit_ros/issues/206
