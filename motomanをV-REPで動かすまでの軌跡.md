@@ -117,7 +117,7 @@ symbol lookup error: ~/vrep_v340//libv_repExtRosInterface.so: undefined symbol: 
 ## Scene ファイルの読み込み
 
 メニューバーの「File」→「Open」→「Scene」からファイル選択ダイアログを開き、「rosInterfaceTopicPublisherAndSubscriber.ttt」を選択します。
-REP_Hello
+
 その後、ツールバー上の「Play」ボタンを押します。すると、カメラから取得したイメージをPublish した画像が上方に、Subscribe した画像が下方に表示されます。
 
 ![V-REP_Hello](https://cdn-ak.f.st-hatena.com/images/fotolife/M/MoriKen254/20180731/20180731232559.png)
