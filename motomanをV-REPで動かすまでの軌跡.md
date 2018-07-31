@@ -14,9 +14,6 @@ V-REP、Coopelia Robotics が提供するマルチプラットフォーム対応
 
 そのAPIの一つとして、ROSが対応しています。
 
-## 今回の記述範囲
-デフォルトでV-REPに搭載されている「rosInterfaceTopicPublisherAndSubscriber.ttt」を動作させるところまでです。
-
 ## 環境
 
 - OS: Ubuntu 16.04
